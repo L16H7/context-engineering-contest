@@ -24,8 +24,8 @@ from zep_cloud.client import AsyncZep
 # ============================================================================
 
 # OK to change - Search configuration
-FACTS_LIMIT = 0  # Number of facts (edges) to return
-ENTITIES_LIMIT = 5  # Number of entities (nodes) to return
+FACTS_LIMIT = 2  # Number of facts (edges) to return
+ENTITIES_LIMIT = 2  # Number of entities (nodes) to return
 EPISODES_LIMIT = 0  # Number of episodes to return (when enabled)
 
 # DO NOT CHANGE - Context truncation and latency configuration
@@ -484,15 +484,11 @@ async def generate_ai_response(
         Tuple of (AI-generated answer string, input token count, output token count)
     """
     system_prompt = f"""
-You are an intelligent AI assistant helping a user with their questions.
-
-You have access to the user's conversation history and relevant information in the CONTEXT.
-
+You are an AI helping with their questions.
 <CONTEXT>
 {context}
 </CONTEXT>
-
-Using only the information in the CONTEXT, answer the user's questions. Keep responses SHORT - one sentence when possible.
+Using CONTEXT, answer questions. Keep responses SHORT
 """
 
     async def _make_request():
